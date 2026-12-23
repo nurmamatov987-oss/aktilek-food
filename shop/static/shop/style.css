@@ -1,0 +1,317 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf5;
+    color: #292929;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 22px 7%;
+    background: white;
+    box-shadow: 0 2px 15px #0000000d;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #e33434;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #e33434;
+}
+
+.cart, .main-btn {
+    display: inline-block;
+    background: #e33434;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.cart:hover, .main-btn:hover {
+    background: #f47721;
+    transform: translateY(-3px);
+}
+
+/* CHRISTMAS LIGHTS */
+.lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.bulb {
+    width: 12px;
+    height: 19px;
+    border-radius: 50%;
+    background: #ff3333;
+    box-shadow: 0 0 15px #ff3333;
+    animation: blink 1s infinite alternate;
+}
+
+.bulb:nth-child(2n) {
+    background: #21c55d;
+    box-shadow: 0 0 15px #21c55d;
+    animation-delay: .4s;
+}
+
+.bulb:nth-child(3n) {
+    background: #ffd700;
+    box-shadow: 0 0 15px #ffd700;
+    animation-delay: .7s;
+}
+
+@keyframes blink {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* HERO */
+.hero {
+    min-height: 450px;
+    background: linear-gradient(120deg, #fff0df, #ffe0c2);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 550px;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    color: #e33434;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    color: #666;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-food {
+    font-size: 190px;
+    animation: floating 3s infinite ease-in-out;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+.christmas-tree {
+    position: absolute;
+    right: 3%;
+    bottom: -10px;
+    font-size: 90px;
+}
+
+/* MENU */
+.menu {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.menu h2, .about h2 {
+    font-size: 34px;
+}
+
+.subtitle {
+    color: #888;
+    margin: 12px 0 35px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 15px;
+    box-shadow: 0 5px 25px #0000000d;
+    transition: .3s;
+    border: 2px solid transparent;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+    border-color: #e33434;
+    box-shadow: 0 10px 30px #e3343420;
+}
+
+.food-image {
+    font-size: 85px;
+    background: #fff1e5;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.product h3 {
+    margin-bottom: 10px;
+}
+
+.product p {
+    color: #888;
+}
+
+.price {
+    color: #e33434;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+/* ABOUT */
+.about {
+    background: linear-gradient(120deg, #fff0df, #ffe6ce);
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.about p {
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #202c25;
+    color: white;
+    text-align: center;
+    padding: 40px;
+    border-top: 4px solid #e33434;
+}
+
+footer h2 {
+    color: #ffbd55;
+}
+
+footer p {
+    margin-top: 12px;
+    color: #ddd;
+}
+
+/* SNOW */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    text-shadow: 0 0 5px #aaa;
+    pointer-events: none;
+    z-index: 9999;
+    animation: snowFall linear forwards;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) translateX(60px);
+        opacity: .2;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 850px) {
+    header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-food {
+        font-size: 110px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-food {
+        font-size: 100px;
+    }
+}

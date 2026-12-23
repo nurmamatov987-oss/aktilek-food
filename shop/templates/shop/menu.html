@@ -1,0 +1,426 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AKTILEK FOOD — Меню</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071b30;
+    color: white;
+}
+
+header {
+    background: #102e4d;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #ffae42;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 15px;
+    background: linear-gradient(120deg, #092744, #17476a);
+}
+
+.hero h2 {
+    font-size: 32px;
+    color: #ffcf75;
+    margin-bottom: 12px;
+}
+
+.menu {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.category {
+    font-size: 25px;
+    color: #ffbd68;
+    margin: 30px 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    color: #222;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px #0005;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.info {
+    padding: 15px;
+}
+
+.info h3 {
+    margin-bottom: 9px;
+}
+
+.info p {
+    color: #777;
+    font-size: 14px;
+    min-height: 34px;
+}
+
+.price {
+    font-size: 21px;
+    color: #ed6500;
+    font-weight: bold;
+    margin: 13px 0;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.controls button {
+    width: 35px;
+    height: 35px;
+    border: 0;
+    border-radius: 8px;
+    background: #17476a;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.controls span {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.add {
+    width: 100%;
+    border: 0;
+    background: #ff7000;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add:hover {
+    background: #dc5700;
+}
+
+.cart {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #ff7000;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 4px 15px #0008;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #102e4d;
+    margin-top: 35px;
+}
+
+.lights {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    background: #0b2742;
+}
+
+.bulb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffdb65;
+    box-shadow: 0 0 15px #ffdb65;
+    animation: blink 1s infinite alternate;
+}
+
+.bulb:nth-child(2n) {
+    background: #ff5555;
+    box-shadow: 0 0 15px #ff5555;
+}
+
+@keyframes blink {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 5;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+.empty {
+    text-align: center;
+    padding: 50px 15px;
+    color: #ffcf75;
+    font-size: 20px;
+}
+
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        margin-left: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights">
+    {% for i in "12345678" %}
+        <span class="bulb"></span>
+    {% endfor %}
+</div>
+
+<header>
+    <h1>🎄 AKTILEK FOOD</h1>
+
+    <nav>
+        <a href="/">Башкы бет</a>
+        <a href="{% url 'menu' %}">Меню</a>
+        <a href="{% url 'order' %}">Заказ берүү</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>🎅 Биздин даамдуу меню!</h2>
+    <p>Даамдуу тамактар сизди күтөт ❄️</p>
+</section>
+
+<div class="menu">
+
+    <h2 style="text-align:center; margin-bottom:25px;">
+        🍽️ Биздин тамактар
+    </h2>
+
+    {% if products %}
+
+    <div class="grid">
+
+        {% for product in products %}
+
+        <div class="card">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img
+                    src="https://placehold.co/600x400?text=AKTILEK+FOOD"
+                    alt="{{ product.name }}"
+                >
+            {% endif %}
+
+            <div class="info">
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <div class="price">
+                    {{ product.price }} сом
+                </div>
+
+                <div class="controls">
+
+                    <button type="button" class="minus">−</button>
+
+                    <span class="quantity">1</span>
+
+                    <button type="button" class="plus">+</button>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="add"
+                    data-name="{{ product.name }}"
+                    data-price="{{ product.price }}"
+                >
+                    Себетке кошуу
+                </button>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+        Азырынча тамактар жок 😔
+        <p>Админ панелден тамак кошуңуз.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+<a class="cart" href="{% url 'order' %}">
+    🛒 Заказ берүү (<span id="cartCount">0</span>)
+</a>
+
+<footer>
+    <h3>🎄 AKTILEK FOOD</h3>
+    <p>Байланыш: +996 502 483 959</p>
+    <p>© 2026 AKTILEK FOOD</p>
+</footer>
+
+<script>
+
+let cart = JSON.parse(
+    localStorage.getItem("aktilek_cart") || "[]"
+);
+
+function updateCount() {
+    let count = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+}
+
+document.querySelectorAll(".card").forEach(card => {
+
+    let quantity = 1;
+
+    const display = card.querySelector(".quantity");
+
+    card.querySelector(".plus").addEventListener("click", () => {
+        quantity++;
+        display.textContent = quantity;
+    });
+
+    card.querySelector(".minus").addEventListener("click", () => {
+        if (quantity > 1) {
+            quantity--;
+            display.textContent = quantity;
+        }
+    });
+
+    card.querySelector(".add").addEventListener("click", () => {
+
+        const button = card.querySelector(".add");
+
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+
+        let existing = cart.find(item => item.name === name);
+
+        if (existing) {
+            existing.quantity += quantity;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: quantity
+            });
+        }
+
+        localStorage.setItem(
+            "aktilek_cart",
+            JSON.stringify(cart)
+        );
+
+        updateCount();
+
+        alert(name + " себетке кошулду!");
+
+        quantity = 1;
+        display.textContent = 1;
+    });
+
+});
+
+updateCount();
+
+// Жаңы жылдык кар
+for (let i = 0; i < 35; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>

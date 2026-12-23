@@ -1,0 +1,183 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKTILEK FOOD | Башкы бет</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:#071b30;
+    color:white;
+    overflow-x:hidden;
+}
+header{
+    background:#102e4d;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    box-shadow:0 4px 15px #0005;
+}
+.logo{font-size:27px;font-weight:900;color:#ffae42}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+nav a:hover{color:#ffae42}
+.hero{
+    min-height:480px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    background:linear-gradient(#06182bbd,#06182bcc),
+    url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1600');
+    background-size:cover;
+    background-position:center;
+}
+.hero h2{
+    font-size:45px;
+    color:#ffcc75;
+    margin-bottom:20px;
+}
+.hero p{font-size:19px;margin-bottom:28px}
+.btn{
+    display:inline-block;
+    background:#ff7200;
+    color:white;
+    text-decoration:none;
+    padding:15px 35px;
+    border-radius:10px;
+    font-weight:bold;
+    font-size:18px;
+    transition:.3s;
+}
+.btn:hover{background:#e45d00;transform:scale(1.05)}
+.features{
+    max-width:1100px;
+    margin:45px auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.feature{
+    background:#123452;
+    padding:30px 15px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid #ffffff20;
+}
+.feature h3{color:#ffbd68;margin-bottom:12px}
+.feature p{color:#d9e5ef;line-height:1.5}
+footer{
+    background:#102e4d;
+    text-align:center;
+    padding:30px;
+    line-height:2;
+}
+.lights{
+    display:flex;
+    justify-content:space-around;
+    padding:10px;
+    background:#0b2742;
+}
+.bulb{
+    width:12px;height:12px;
+    border-radius:50%;
+    background:#ffdb65;
+    box-shadow:0 0 15px #ffdb65;
+    animation:blink 1s infinite alternate;
+}
+.bulb:nth-child(2n){background:#ff5555;box-shadow:0 0 15px #ff5555;animation-delay:.5s}
+.bulb:nth-child(3n){background:#55e5ff;box-shadow:0 0 15px #55e5ff;animation-delay:.8s}
+@keyframes blink{from{opacity:.4}to{opacity:1}}
+.snow{
+    position:fixed;
+    top:-20px;
+    color:white;
+    pointer-events:none;
+    z-index:10;
+    animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(max-width:700px){
+    .hero h2{font-size:32px}
+    .features{grid-template-columns:1fr}
+    nav a{margin-left:8px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights">
+<span class="bulb"></span><span class="bulb"></span>
+<span class="bulb"></span><span class="bulb"></span>
+<span class="bulb"></span><span class="bulb"></span>
+<span class="bulb"></span><span class="bulb"></span>
+</div>
+
+<header>
+    <div class="logo">🎄 AKTILEK FOOD</div>
+    <nav>
+        <a href="/">Башкы бет</a>
+        <a href="{% url 'menu' %}">🍔 Меню</a>
+        <a href="{% url 'order' %}">Заказ берүү</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h2>🎅 Жаңы жылыңыздар менен!</h2>
+        <p>AKTILEK FOOD — эң даамдуу тамактар бир жерде!</p>
+        <a href="{% url 'menu' %}" class="btn">🍔 Менюну көрүү</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>🍔 Даамдуу тамактар</h3>
+        <p>Сүйүктүү бургерлер, пиццалар жана фастфуд.</p>
+    </div>
+    <div class="feature">
+        <h3>⚡ Тез тейлөө</h3>
+        <p>Заказыңызды оңой жана тез бериңиз.</p>
+    </div>
+    <div class="feature">
+        <h3>🎄 Майрамдык маанай</h3>
+        <p>Жаңы жылды биз менен даамдуу өткөрүңүз!</p>
+    </div>
+</section>
+
+<footer>
+    <h2>🎄 AKTILEK FOOD</h2>
+    <p>Байланыш: +996 502 483 959</p>
+    <p>© 2026 AKTILEK FOOD</p>
+</footer>
+
+<script>
+for(let i=0;i<45;i++){
+    let snow=document.createElement('div');
+    snow.className='snow';
+    snow.textContent='❄';
+    snow.style.left=Math.random()*100+'%';
+    snow.style.animationDuration=(5+Math.random()*8)+'s';
+    snow.style.animationDelay=Math.random()*5+'s';
+    snow.style.fontSize=(10+Math.random()*16)+'px';
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>

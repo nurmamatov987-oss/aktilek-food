@@ -1,0 +1,238 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заказ берүү | AKTILEK FOOD 🎄</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#071b30,#123b5c,#071b30);
+    color:white;
+    min-height:100vh;
+    padding:30px 15px;
+}
+.container{
+    max-width:600px;
+    margin:20px auto;
+    padding:30px;
+    background:#fff;
+    color:#222;
+    border-radius:20px;
+    box-shadow:0 10px 35px #0005;
+}
+h1{text-align:center;color:#b51f30}
+h2{text-align:center;color:#205c3b;margin:15px 0}
+.subtitle{text-align:center;color:#888;margin:12px 0}
+.line{height:4px;background:linear-gradient(90deg,#b51f30,#e7b83c,#205c3b);margin:22px 0;border-radius:10px}
+label{display:block;margin-top:18px;font-weight:bold;color:#205c3b}
+input,textarea,select{
+    width:100%;padding:14px;margin-top:8px;
+    border:1px solid #ddd;border-radius:10px;font-size:16px;
+}
+textarea{min-height:80px}
+.cart-box{
+    background:#f2f8f3;padding:17px;border-radius:13px;
+    margin-top:20px;border:1px solid #d5e7d8;
+}
+.cart-item{
+    display:flex;justify-content:space-between;gap:10px;
+    padding:12px 0;border-bottom:1px solid #ddd;
+}
+.cart-item button{
+    width:27px;height:27px;border:0;border-radius:6px;
+    background:#205c3b;color:white;cursor:pointer;
+}
+.cart-name{font-weight:bold}
+.cart-price{color:#b51f30;font-weight:bold}
+.total{
+    display:flex;justify-content:space-between;
+    margin-top:18px;font-size:22px;font-weight:bold;color:#b51f30;
+}
+.payment{
+    margin-top:22px;padding:20px;background:#f2f8f3;
+    border-radius:13px;text-align:center;
+}
+.payment h3{color:#b51f30;margin:12px;font-size:23px}
+.payment a{color:#b51f30;text-decoration:none;font-weight:bold}
+.submit{
+    width:100%;margin-top:25px;padding:16px;border:0;
+    border-radius:12px;background:#b51f30;color:white;
+    font-size:18px;font-weight:bold;cursor:pointer;
+}
+.submit:hover{background:#205c3b}
+.back{
+    display:block;text-align:center;margin-top:20px;
+    color:#205c3b;text-decoration:none;font-weight:bold;
+}
+.empty{text-align:center;padding:20px;color:#888}
+.snow{position:fixed;top:-20px;color:white;pointer-events:none;z-index:-1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div style="text-align:center;font-size:32px">🎄 ❄️ 🎅 ❄️ 🎄</div>
+
+<h1>🍔 AKTILEK FOOD</h1>
+<h2>🎁 Заказ берүү</h2>
+<p class="subtitle">Тандаган тамактарыңызды текшериңиз!</p>
+
+<div class="line"></div>
+
+<h3 style="color:#205c3b">🛒 Сиздин себетиңиз</h3>
+
+<div class="cart-box">
+    <div id="cartItems"></div>
+
+    <div class="total">
+        <span>Жалпы сумма:</span>
+        <span><span id="totalDisplay">0</span> сом</span>
+    </div>
+</div>
+
+<form method="POST" action="{% url 'create_order' %}" id="orderForm">
+{% csrf_token %}
+
+<input type="hidden" name="total_price" id="totalPrice" value="0">
+<input type="hidden" name="order_items" id="orderItems">
+
+<label>👤 Аты-жөнүңүз</label>
+<input type="text" name="full_name" placeholder="Атыңызды жазыңыз" required>
+
+<label>📍 Жеткирүү дареги</label>
+<textarea name="address" placeholder="Дарегиңизди жазыңыз" required></textarea>
+
+<label>📞 Телефон номериңиз</label>
+<input type="tel" name="phone" placeholder="+996..." required>
+
+<label>💳 Төлөм ыкмасы</label>
+<select name="payment_method" required>
+    <option value="MBANK">MBANK</option>
+    <option value="OBANK">O!Bank</option>
+</select>
+
+<div class="payment">
+    <div style="font-size:35px">💳 🎄</div>
+    <b>Төлөм жана байланыш номери:</b>
+    <h3>
+        <a href="tel:+996502483959">+996 502 483 959</a>
+    </h3>
+    <p>Акчаны MBANK же O!Bank аркылуу ушул номерге которуңуз.</p>
+</div>
+
+<button type="submit" class="submit" id="submitBtn">
+🎁 Заказды ырастоо
+</button>
+
+</form>
+
+<a href="{% url 'menu' %}" class="back">← Менюга кайтуу</a>
+<a href="{% url 'home' %}" class="back">← Башкы бетке кайтуу</a>
+
+<div class="line"></div>
+<p class="subtitle">🎄 AKTILEK FOOD — Жаңы жылыңыздар менен!</p>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("aktilek_cart") || "[]");
+
+function saveCart(){
+    localStorage.setItem("aktilek_cart",JSON.stringify(cart));
+    renderCart();
+}
+
+function renderCart(){
+    const box = document.getElementById("cartItems");
+    let total = 0;
+
+    box.innerHTML = "";
+
+    if(cart.length === 0){
+        box.innerHTML = '<div class="empty">Себетиңиз бош. Адегенде менюдан тамак тандаңыз.</div>';
+    }
+
+    cart.forEach((item,index)=>{
+        let sum = Number(item.price) * Number(item.quantity);
+        total += sum;
+
+        let row = document.createElement("div");
+        row.className = "cart-item";
+
+        let name = document.createElement("div");
+        name.className = "cart-name";
+        name.textContent = item.name;
+
+        let controls = document.createElement("div");
+
+        let minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.onclick = ()=>{
+            item.quantity--;
+            if(item.quantity <= 0){
+                cart.splice(index,1);
+            }
+            saveCart();
+        };
+
+        let count = document.createElement("span");
+        count.textContent = " " + item.quantity + " ";
+
+        let plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.onclick = ()=>{
+            item.quantity++;
+            saveCart();
+        };
+
+        let price = document.createElement("div");
+        price.className = "cart-price";
+        price.textContent = sum + " сом";
+
+        controls.append(minus,count,plus);
+        row.append(name,controls,price);
+        box.appendChild(row);
+    });
+
+    document.getElementById("totalDisplay").textContent = total;
+    document.getElementById("totalPrice").value = total;
+    document.getElementById("orderItems").value = JSON.stringify(cart);
+
+    document.getElementById("submitBtn").disabled = cart.length === 0;
+    document.getElementById("submitBtn").style.opacity =
+        cart.length === 0 ? "0.5" : "1";
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+    if(cart.length === 0){
+        e.preventDefault();
+        alert("Адегенде менюдан тамак тандаңыз!");
+        return;
+    }
+});
+
+renderCart();
+
+for(let i=0;i<30;i++){
+    let snow=document.createElement("div");
+    snow.className="snow";
+    snow.textContent="❄";
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.animationDuration=(5+Math.random()*8)+"s";
+    snow.style.fontSize=(10+Math.random()*18)+"px";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
