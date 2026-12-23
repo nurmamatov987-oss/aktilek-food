@@ -5,7 +5,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>AKTILEK FOOD — Меню</title>
 
 <style>
@@ -31,9 +30,7 @@ header {
     gap: 15px;
 }
 
-header h1 {
-    color: #ffae42;
-}
+header h1 { color: #ffae42; }
 
 nav a {
     color: white;
@@ -60,12 +57,6 @@ nav a {
     padding: 35px 20px;
 }
 
-.category {
-    font-size: 25px;
-    color: #ffbd68;
-    margin: 30px 0 18px;
-}
-
 .grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -85,15 +76,12 @@ nav a {
     height: 180px;
     object-fit: cover;
     display: block;
+    background: #eee;
 }
 
-.info {
-    padding: 15px;
-}
+.info { padding: 15px; }
 
-.info h3 {
-    margin-bottom: 9px;
-}
+.info h3 { margin-bottom: 9px; }
 
 .info p {
     color: #777;
@@ -143,9 +131,7 @@ nav a {
     cursor: pointer;
 }
 
-.add:hover {
-    background: #dc5700;
-}
+.add:hover { background: #dc5700; }
 
 .cart {
     position: fixed;
@@ -215,19 +201,12 @@ footer {
 }
 
 @media(max-width:850px) {
-    .grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media(max-width:500px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    nav a {
-        margin-left: 8px;
-    }
+    .grid { grid-template-columns: 1fr; }
+    nav a { margin-left: 8px; }
 }
 </style>
 </head>
@@ -242,7 +221,6 @@ footer {
 
 <header>
     <h1>🎄 AKTILEK FOOD</h1>
-
     <nav>
         <a href="/">Башкы бет</a>
         <a href="{% url 'menu' %}">Меню</a>
@@ -256,32 +234,25 @@ footer {
 </section>
 
 <div class="menu">
-
     <h2 style="text-align:center; margin-bottom:25px;">
         🍽️ Биздин тамактар
     </h2>
 
     {% if products %}
-
     <div class="grid">
 
         {% for product in products %}
-
         <div class="card">
 
-            {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.name }}">
-            {% else %}
-                <img
-                    src="https://placehold.co/600x400?text=AKTILEK+FOOD"
-                    alt="{{ product.name }}"
-                >
-            {% endif %}
+            <img
+                src="{{ product.photo_url }}"
+                alt="{{ product.name }}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=AKTILEK+FOOD';"
+            >
 
             <div class="info">
-
                 <h3>{{ product.name }}</h3>
-
                 <p>{{ product.description }}</p>
 
                 <div class="price">
@@ -289,13 +260,9 @@ footer {
                 </div>
 
                 <div class="controls">
-
                     <button type="button" class="minus">−</button>
-
                     <span class="quantity">1</span>
-
                     <button type="button" class="plus">+</button>
-
                 </div>
 
                 <button
@@ -306,23 +273,17 @@ footer {
                 >
                     Себетке кошуу
                 </button>
-
             </div>
         </div>
-
         {% endfor %}
 
     </div>
-
     {% else %}
-
     <div class="empty">
         Азырынча тамактар жок 😔
         <p>Админ панелден тамак кошуңуз.</p>
     </div>
-
     {% endif %}
-
 </div>
 
 <a class="cart" href="{% url 'order' %}">
@@ -332,28 +293,25 @@ footer {
 <footer>
     <h3>🎄 AKTILEK FOOD</h3>
     <p>Байланыш: +996 502 483 959</p>
+    <p>Төлөм: MBANK жана O!Bank</p>
     <p>© 2026 AKTILEK FOOD</p>
 </footer>
 
 <script>
-
 let cart = JSON.parse(
     localStorage.getItem("aktilek_cart") || "[]"
 );
 
 function updateCount() {
     let count = cart.reduce(
-        (sum, item) => sum + item.quantity,
-        0
+        (sum, item) => sum + item.quantity, 0
     );
 
     document.getElementById("cartCount").textContent = count;
 }
 
 document.querySelectorAll(".card").forEach(card => {
-
     let quantity = 1;
-
     const display = card.querySelector(".quantity");
 
     card.querySelector(".plus").addEventListener("click", () => {
@@ -369,9 +327,7 @@ document.querySelectorAll(".card").forEach(card => {
     });
 
     card.querySelector(".add").addEventListener("click", () => {
-
         const button = card.querySelector(".add");
-
         const name = button.dataset.name;
         const price = Number(button.dataset.price);
 
@@ -393,25 +349,21 @@ document.querySelectorAll(".card").forEach(card => {
         );
 
         updateCount();
-
         alert(name + " себетке кошулду!");
 
         quantity = 1;
         display.textContent = 1;
     });
-
 });
 
 updateCount();
 
 // Жаңы жылдык кар
 for (let i = 0; i < 35; i++) {
-
     let snow = document.createElement("div");
 
     snow.className = "snow";
     snow.textContent = "❄";
-
     snow.style.left = Math.random() * 100 + "%";
     snow.style.animationDuration = (5 + Math.random() * 8) + "s";
     snow.style.animationDelay = Math.random() * 5 + "s";
@@ -419,7 +371,6 @@ for (let i = 0; i < 35; i++) {
 
     document.body.appendChild(snow);
 }
-
 </script>
 
 </body>
